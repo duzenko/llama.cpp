@@ -2,6 +2,8 @@ name: build-completion-fix
 
 on:
   workflow_dispatch:
+  push:
+    branches: [utf8-argv-fix]
 
 jobs:
   windows-cpu:
