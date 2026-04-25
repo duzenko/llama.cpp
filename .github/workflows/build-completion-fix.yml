@@ -1,0 +1,25 @@
+name: build-completion-fix
+
+on:
+  workflow_dispatch:
+
+jobs:
+  windows-cpu:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -DGGML_VULKAN=OFF -DLLAMA_CURL=OFF -DBUILD_SHARED_LIBS=OFF
+
+      - name: Build llama-completion
+        run: cmake --build build --config Release --target llama-completion -j
+
+      - name: List output
+        run: dir build\bin\Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: llama-completion-utf8fix-windows
+          path: build/bin/Release/llama-completion.exe
+          if-no-files-found: error
